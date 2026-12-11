@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /cart
 
-Sitemap: https://honshuenterprises.lk/sitemap.xml
+Sitemap: https://www.honshuenterprisescoltd.com/sitemap.xml

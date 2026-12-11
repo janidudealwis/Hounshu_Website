@@ -20,7 +20,12 @@ export const CartProvider = ({ children }) => {
 
   useEffect(() => {
     if (!isHydrated.current) return;
-    localStorage.setItem("honshuCart", JSON.stringify(cartItems));
+    try {
+      localStorage.setItem("honshuCart", JSON.stringify(cartItems));
+    } catch (err) {
+      // QuotaExceeded or storage disabled — cart still works in-memory.
+      console.warn("Cart could not be persisted to localStorage:", err);
+    }
   }, [cartItems]);
 
   const addToCart = useCallback((product, quantity = 1) => {

@@ -163,7 +163,7 @@ const ProductDetail = () => {
                       <div className={styles.thumbnailsContainer}>
                 {productImages.map((image, index) => (
                   <button
-                    key={index}
+                    key={image}
                     className={`${styles.thumbnail} ${
                       selectedImageIndex === index ? styles.active : ""
                     }`}

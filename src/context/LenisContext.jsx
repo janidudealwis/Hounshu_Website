@@ -2,10 +2,10 @@ import React, {
   createContext,
   useContext,
   useEffect,
-  useRef,
   useState,
 } from "react";
 import Lenis from "lenis";
+import { gsap, ScrollTrigger } from "../lib/gsapSetup";
 
 const LenisContext = createContext(null);
 
@@ -13,12 +13,11 @@ export const useLenis = () => useContext(LenisContext);
 
 export const LenisProvider = ({ children }) => {
   const [lenis, setLenis] = useState(null);
-  const rafRef = useRef(null);
 
   useEffect(() => {
     const instance = new Lenis({
       duration: 1.3,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // expo ease-out
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: "vertical",
       smoothWheel: true,
       wheelMultiplier: 0.9,
@@ -28,14 +27,16 @@ export const LenisProvider = ({ children }) => {
 
     setLenis(instance);
 
-    const raf = (time) => {
-      instance.raf(time);
-      rafRef.current = requestAnimationFrame(raf);
+    instance.on("scroll", ScrollTrigger.update);
+
+    const tick = (time) => {
+      instance.raf(time * 1000);
     };
-    rafRef.current = requestAnimationFrame(raf);
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
 
     return () => {
-      cancelAnimationFrame(rafRef.current);
+      gsap.ticker.remove(tick);
       instance.destroy();
     };
   }, []);

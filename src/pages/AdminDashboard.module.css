@@ -1,7 +1,7 @@
 /* ── Layout ─────────────────────────────────────────────────────── */
 .wrapper {
   min-height: 100vh;
-  background: #070d07;
+  background: var(--c-bg-deep, #070d07);
   padding: 80px 24px 80px;
   position: relative;
   overflow: hidden;
@@ -14,7 +14,7 @@
   left: -400px;
   width: 800px;
   height: 800px;
-  background: radial-gradient(circle, rgba(74, 222, 128, 0.07) 0%, rgba(7, 13, 7, 0) 70%);
+  background: var(--c-flat-none, radial-gradient(circle, rgba(var(--c-accent-rgb, 74, 222, 128), 0.07) 0%, rgba(var(--c-bg-deep-rgb, 7, 13, 7), 0) 70%));
   filter: blur(90px);
   z-index: 0;
   pointer-events: none;
@@ -35,9 +35,9 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: rgba(17, 24, 17, 0.6);
+  background: rgba(var(--c-surface-rgb, 17, 24, 17), var(--c-surface-a, 0.6));
   backdrop-filter: blur(16px);
-  border: 1px solid rgba(74, 222, 128, 0.15);
+  border: 1px solid rgba(var(--c-line-rgb, 74, 222, 128), 0.15);
   border-radius: 14px;
   padding: 20px 28px;
 }
@@ -51,8 +51,8 @@
 .headerIcon {
   width: 48px;
   height: 48px;
-  background: rgba(74, 222, 128, 0.1);
-  border: 1px solid rgba(74, 222, 128, 0.25);
+  background: rgba(var(--c-accent-rgb, 74, 222, 128), 0.1);
+  border: 1px solid rgba(var(--c-line-rgb, 74, 222, 128), 0.25);
   border-radius: 12px;
   display: flex;
   align-items: center;
@@ -65,12 +65,12 @@
   font-size: 22px;
   font-weight: 700;
   margin: 0 0 4px;
-  color: #f0f4f0;
+  color: var(--c-text, #f0f4f0);
 }
 
 .userInfo {
   font-size: 13px;
-  color: #8a9e8a;
+  color: var(--c-text-muted, #8a9e8a);
   margin: 0;
 }
 
@@ -80,8 +80,8 @@
   gap: 8px;
   padding: 10px 20px;
   background: transparent;
-  color: #a0c4a0;
-  border: 1px solid rgba(74, 222, 128, 0.2);
+  color: var(--c-text-soft, #a0c4a0);
+  border: 1px solid rgba(var(--c-line-rgb, 74, 222, 128), 0.2);
   border-radius: 8px;
   cursor: pointer;
   font-weight: 600;
@@ -92,7 +92,7 @@
 .logoutBtn:hover {
   background: rgba(239, 68, 68, 0.1);
   border-color: rgba(239, 68, 68, 0.4);
-  color: #fca5a5;
+  color: var(--c-danger-soft, #fca5a5);
 }
 
 /* ── Stats ──────────────────────────────────────────────────────── */
@@ -103,9 +103,9 @@
 }
 
 .statCard {
-  background: rgba(17, 24, 17, 0.6);
+  background: rgba(var(--c-surface-rgb, 17, 24, 17), var(--c-surface-a, 0.6));
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(74, 222, 128, 0.12);
+  border: 1px solid rgba(var(--c-line-rgb, 74, 222, 128), 0.12);
   border-radius: 12px;
   padding: 20px 24px;
   display: flex;
@@ -115,20 +115,20 @@
 }
 
 .statCard:hover {
-  border-color: rgba(74, 222, 128, 0.3);
+  border-color: rgba(var(--c-accent-rgb, 74, 222, 128), 0.3);
 }
 
 .statValue {
   font-family: "Space Grotesk", sans-serif;
   font-size: 32px;
   font-weight: 700;
-  color: #4ade80;
+  color: var(--c-green, #4ade80);
   line-height: 1;
 }
 
 .statLabel {
   font-size: 12px;
-  color: #8a9e8a;
+  color: var(--c-text-muted, #8a9e8a);
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -137,7 +137,7 @@
 /* ── Error ──────────────────────────────────────────────────────── */
 .errorMsg {
   background: rgba(239, 68, 68, 0.08);
-  color: #fca5a5;
+  color: var(--c-danger-soft, #fca5a5);
   padding: 14px 18px;
   border-radius: 10px;
   border: 1px solid rgba(239, 68, 68, 0.25);
@@ -146,9 +146,9 @@
 
 /* ── Table Section ──────────────────────────────────────────────── */
 .tableSection {
-  background: rgba(17, 24, 17, 0.6);
+  background: rgba(var(--c-surface-rgb, 17, 24, 17), var(--c-surface-a, 0.6));
   backdrop-filter: blur(16px);
-  border: 1px solid rgba(74, 222, 128, 0.12);
+  border: 1px solid rgba(var(--c-line-rgb, 74, 222, 128), 0.12);
   border-radius: 14px;
   overflow: hidden;
 }
@@ -158,7 +158,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 20px 24px;
-  border-bottom: 1px solid rgba(74, 222, 128, 0.08);
+  border-bottom: 1px solid rgba(var(--c-line-rgb, 74, 222, 128), 0.08);
   flex-wrap: wrap;
   gap: 12px;
 }
@@ -173,14 +173,14 @@
   font-family: "Space Grotesk", sans-serif;
   font-size: 17px;
   font-weight: 700;
-  color: #f0f4f0;
+  color: var(--c-text, #f0f4f0);
   margin: 0;
 }
 
 .tableCount {
-  background: rgba(74, 222, 128, 0.15);
-  color: #4ade80;
-  border: 1px solid rgba(74, 222, 128, 0.25);
+  background: rgba(var(--c-accent-rgb, 74, 222, 128), 0.15);
+  color: var(--c-green, #4ade80);
+  border: 1px solid rgba(var(--c-line-rgb, 74, 222, 128), 0.25);
   border-radius: 20px;
   padding: 2px 10px;
   font-size: 12px;
@@ -203,16 +203,16 @@
 .searchIcon {
   position: absolute;
   left: 12px;
-  color: #8a9e8a;
+  color: var(--c-text-muted, #8a9e8a);
   pointer-events: none;
 }
 
 .searchInput {
   padding: 9px 14px 9px 36px;
-  background: rgba(10, 15, 10, 0.6);
-  border: 1px solid rgba(74, 222, 128, 0.2);
+  background: rgba(var(--c-bg-rgb, 10, 15, 10), 0.6);
+  border: 1px solid rgba(var(--c-line-rgb, 74, 222, 128), 0.2);
   border-radius: 8px;
-  color: #f0f4f0;
+  color: var(--c-text, #f0f4f0);
   font-size: 13px;
   font-family: inherit;
   outline: none;
@@ -221,19 +221,19 @@
 }
 
 .searchInput::placeholder {
-  color: #8a9e8a;
+  color: var(--c-text-muted, #8a9e8a);
 }
 
 .searchInput:focus {
-  border-color: #4ade80;
-  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.1);
+  border-color: var(--c-green, #4ade80);
+  box-shadow: 0 0 0 3px rgba(var(--c-glow-rgb, 74, 222, 128), calc(0.1 * var(--c-glow-k, 1)));
 }
 
 /* ── Add Button ─────────────────────────────────────────────────── */
 .addBtn {
   padding: 9px 20px;
-  background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
-  color: #070d07;
+  background: var(--c-flat-accent, linear-gradient(135deg, var(--c-green, #4ade80) 0%, var(--c-green-bright, #22c55e) 100%));
+  color: var(--c-on-accent, #070d07);
   border: none;
   border-radius: 8px;
   font-weight: 700;
@@ -246,12 +246,12 @@
 
 .addBtn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(74, 222, 128, 0.3);
+  box-shadow: 0 6px 16px rgba(var(--c-glow-rgb, 74, 222, 128), calc(0.3 * var(--c-glow-k, 1)));
 }
 
 .addBtnActive {
   background: rgba(239, 68, 68, 0.15);
-  color: #fca5a5;
+  color: var(--c-danger-soft, #fca5a5);
   border: 1px solid rgba(239, 68, 68, 0.3);
   box-shadow: none;
 }
@@ -269,15 +269,15 @@
   justify-content: center;
   gap: 12px;
   padding: 60px 20px;
-  color: #8a9e8a;
+  color: var(--c-text-muted, #8a9e8a);
   font-size: 15px;
 }
 
 .spinner {
   width: 20px;
   height: 20px;
-  border: 2px solid rgba(74, 222, 128, 0.2);
-  border-top-color: #4ade80;
+  border: 2px solid rgba(var(--c-line-rgb, 74, 222, 128), 0.2);
+  border-top-color: var(--c-green, #4ade80);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -298,7 +298,7 @@
 }
 
 .table thead tr {
-  border-bottom: 1px solid rgba(74, 222, 128, 0.1);
+  border-bottom: 1px solid rgba(var(--c-line-rgb, 74, 222, 128), 0.1);
 }
 
 .table th {
@@ -308,13 +308,13 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #8a9e8a;
-  background: rgba(10, 15, 10, 0.3);
+  color: var(--c-text-muted, #8a9e8a);
+  background: rgba(var(--c-bg-rgb, 10, 15, 10), 0.3);
   white-space: nowrap;
 }
 
 .tableRow {
-  border-bottom: 1px solid rgba(74, 222, 128, 0.06);
+  border-bottom: 1px solid rgba(var(--c-line-rgb, 74, 222, 128), 0.06);
   transition: background 0.2s;
 }
 
@@ -323,13 +323,13 @@
 }
 
 .tableRow:hover {
-  background: rgba(74, 222, 128, 0.04);
+  background: rgba(var(--c-accent-rgb, 74, 222, 128), 0.04);
 }
 
 .table td {
   padding: 14px 16px;
   vertical-align: middle;
-  color: #c8d8c8;
+  color: var(--c-text-soft, #c8d8c8);
 }
 
 /* ── Product Cell ───────────────────────────────────────────────── */
@@ -344,7 +344,7 @@
   height: 56px;
   object-fit: cover;
   border-radius: 8px;
-  border: 1px solid rgba(74, 222, 128, 0.12);
+  border: 1px solid rgba(var(--c-line-rgb, 74, 222, 128), 0.12);
   flex-shrink: 0;
 }
 
@@ -352,8 +352,8 @@
   width: 56px;
   height: 56px;
   border-radius: 8px;
-  border: 1px solid rgba(74, 222, 128, 0.12);
-  background: rgba(74, 222, 128, 0.05);
+  border: 1px solid rgba(var(--c-line-rgb, 74, 222, 128), 0.12);
+  background: rgba(var(--c-accent-rgb, 74, 222, 128), 0.05);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -362,23 +362,23 @@
 
 .productName {
   font-weight: 600;
-  color: #f0f4f0;
+  color: var(--c-text, #f0f4f0);
   font-size: 14px;
   margin-bottom: 3px;
 }
 
 .productMeta {
   font-size: 12px;
-  color: #8a9e8a;
+  color: var(--c-text-muted, #8a9e8a);
 }
 
 /* ── Badges ─────────────────────────────────────────────────────── */
 .badge {
   display: inline-block;
   padding: 3px 10px;
-  background: rgba(74, 222, 128, 0.1);
-  color: #86efac;
-  border: 1px solid rgba(74, 222, 128, 0.2);
+  background: rgba(var(--c-accent-rgb, 74, 222, 128), 0.1);
+  color: var(--c-green-pale, #86efac);
+  border: 1px solid rgba(var(--c-line-rgb, 74, 222, 128), 0.2);
   border-radius: 20px;
   font-size: 11px;
   font-weight: 600;
@@ -395,26 +395,26 @@
 }
 
 .statusIn {
-  background: rgba(34, 197, 94, 0.12);
-  color: #22c55e;
-  border: 1px solid rgba(34, 197, 94, 0.25);
+  background: rgba(var(--c-accent-rgb, 34, 197, 94), 0.12);
+  color: var(--c-green-bright, #22c55e);
+  border: 1px solid rgba(var(--c-line-rgb, 34, 197, 94), 0.25);
 }
 
 .statusOut {
   background: rgba(239, 68, 68, 0.1);
-  color: #fca5a5;
+  color: var(--c-danger-soft, #fca5a5);
   border: 1px solid rgba(239, 68, 68, 0.2);
 }
 
 /* ── Table Cells ────────────────────────────────────────────────── */
 .capacityCell {
-  color: #a0c4a0;
+  color: var(--c-text-soft, #a0c4a0);
   font-size: 13px;
 }
 
 .priceCell {
   font-weight: 700;
-  color: #4ade80;
+  color: var(--c-green, #4ade80);
   font-size: 14px;
   white-space: nowrap;
 }
@@ -427,9 +427,9 @@
 
 .editBtn {
   padding: 6px 16px;
-  background: rgba(74, 222, 128, 0.12);
-  color: #86efac;
-  border: 1px solid rgba(74, 222, 128, 0.25);
+  background: rgba(var(--c-accent-rgb, 74, 222, 128), 0.12);
+  color: var(--c-green-pale, #86efac);
+  border: 1px solid rgba(var(--c-line-rgb, 74, 222, 128), 0.25);
   border-radius: 6px;
   cursor: pointer;
   font-weight: 600;
@@ -439,15 +439,15 @@
 }
 
 .editBtn:hover {
-  background: rgba(74, 222, 128, 0.22);
-  border-color: rgba(74, 222, 128, 0.45);
+  background: rgba(var(--c-accent-rgb, 74, 222, 128), 0.22);
+  border-color: rgba(var(--c-accent-rgb, 74, 222, 128), 0.45);
   transform: translateY(-1px);
 }
 
 .deleteBtn {
   padding: 6px 16px;
   background: rgba(239, 68, 68, 0.1);
-  color: #fca5a5;
+  color: var(--c-danger-soft, #fca5a5);
   border: 1px solid rgba(239, 68, 68, 0.2);
   border-radius: 6px;
   cursor: pointer;

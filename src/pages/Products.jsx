@@ -130,7 +130,7 @@ const Products = () => {
               onClick={() => setFiltersOpen(!filtersOpen)}
             >
               <span className={styles.mobileFilterLeft}>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4ade80" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style={{ stroke: "var(--c-green, #4ade80)" }} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
                 </svg>
                 <span>Filters</span>
@@ -156,7 +156,7 @@ const Products = () => {
                   {/* Filter Header */}
                   <div className={styles.filterHeader}>
                     <div className={styles.filterHeaderLeft}>
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4ade80" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style={{ stroke: "var(--c-green, #4ade80)" }} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                         <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
                       </svg>
                       <span className={styles.filterTitle}>Filters</span>

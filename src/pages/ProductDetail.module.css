@@ -1,6 +1,6 @@
 .pageWrapper {
   min-height: 100vh;
-  background: #070d07;
+  background: var(--c-bg-deep, #070d07);
   padding: 100px 0 60px 0;
   position: relative;
   overflow: hidden;
@@ -13,11 +13,11 @@
   left: -300px;
   width: 800px;
   height: 800px;
-  background: radial-gradient(
+  background: var(--c-flat-none, radial-gradient(
     circle,
-    rgba(74, 222, 128, 0.1) 0%,
-    rgba(7, 13, 7, 0) 70%
-  );
+    rgba(var(--c-accent-rgb, 74, 222, 128), 0.1) 0%,
+    rgba(var(--c-bg-deep-rgb, 7, 13, 7), 0) 70%
+  ));
   filter: blur(90px);
   z-index: 0;
   pointer-events: none;
@@ -35,9 +35,9 @@
   position: fixed;
   top: 100px;
   left: 30px;
-  background: rgba(74, 222, 128, 0.1);
-  border: 1px solid rgba(74, 222, 128, 0.3);
-  color: #4ade80;
+  background: rgba(var(--c-accent-rgb, 74, 222, 128), 0.1);
+  border: 1px solid rgba(var(--c-line-rgb, 74, 222, 128), 0.3);
+  color: var(--c-green, #4ade80);
   width: 50px;
   height: 50px;
   border-radius: 50%;
@@ -51,8 +51,8 @@
 }
 
 .backBtn:hover {
-  background: rgba(74, 222, 128, 0.2);
-  border-color: #4ade80;
+  background: rgba(var(--c-accent-rgb, 74, 222, 128), 0.2);
+  border-color: var(--c-green, #4ade80);
   transform: scale(1.1);
 }
 
@@ -64,12 +64,12 @@
 .notFound h1 {
   font-size: 48px;
   margin-bottom: 30px;
-  color: #4ade80;
+  color: var(--c-green, #4ade80);
 }
 
 .notFound button {
-  background: #22c55e;
-  color: #000;
+  background: var(--c-green-bright, #22c55e);
+  color: var(--c-on-accent, #000);
   border: none;
   padding: 12px 32px;
   border-radius: 8px;
@@ -80,7 +80,7 @@
 }
 
 .notFound button:hover {
-  background: #4ade80;
+  background: var(--c-green, #4ade80);
 }
 
 .content {
@@ -105,8 +105,8 @@
   position: relative;
   border-radius: 12px;
   overflow: hidden;
-  background: rgba(74, 222, 128, 0.05);
-  border: 1px solid rgba(74, 222, 128, 0.1);
+  background: rgba(var(--c-accent-rgb, 74, 222, 128), 0.05);
+  border: 1px solid rgba(var(--c-line-rgb, 74, 222, 128), 0.1);
   aspect-ratio: 1;
   display: flex;
   align-items: center;
@@ -130,8 +130,8 @@
   position: absolute;
   bottom: 15px;
   left: 15px;
-  background: #22c55e;
-  color: #000;
+  background: var(--c-green-bright, #22c55e);
+  color: var(--c-on-accent, #000);
   padding: 8px 16px;
   border-radius: 6px;
   font-size: 12px;
@@ -147,7 +147,7 @@
 }
 
 .thumbnail {
-  background: rgba(74, 222, 128, 0.05);
+  background: rgba(var(--c-accent-rgb, 74, 222, 128), 0.05);
   border: 2px solid transparent;
   border-radius: 8px;
   overflow: hidden;
@@ -165,13 +165,13 @@
 }
 
 .thumbnail:hover {
-  border-color: rgba(74, 222, 128, 0.5);
-  background: rgba(74, 222, 128, 0.1);
+  border-color: rgba(var(--c-accent-rgb, 74, 222, 128), 0.5);
+  background: rgba(var(--c-accent-rgb, 74, 222, 128), 0.1);
 }
 
 .thumbnail.active {
-  border-color: #4ade80;
-  background: rgba(74, 222, 128, 0.2);
+  border-color: var(--c-green, #4ade80);
+  background: rgba(var(--c-accent-rgb, 74, 222, 128), 0.2);
 }
 
 .imageNavigation {
@@ -181,9 +181,9 @@
 }
 
 .navBtn {
-  background: rgba(74, 222, 128, 0.2);
-  border: 1px solid rgba(74, 222, 128, 0.5);
-  color: #4ade80;
+  background: rgba(var(--c-accent-rgb, 74, 222, 128), 0.2);
+  border: 1px solid rgba(var(--c-line-rgb, 74, 222, 128), 0.5);
+  color: var(--c-green, #4ade80);
   width: 44px;
   height: 44px;
   border-radius: 8px;
@@ -196,8 +196,8 @@
 }
 
 .navBtn:hover {
-  background: rgba(74, 222, 128, 0.3);
-  border-color: #4ade80;
+  background: rgba(var(--c-accent-rgb, 74, 222, 128), 0.3);
+  border-color: var(--c-green, #4ade80);
 }
 
 /* DETAILS SECTION */
@@ -218,17 +218,17 @@
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #b0c4b0;
+  color: var(--c-text-soft, #b0c4b0);
   font-weight: 500;
 }
 
 .separator {
-  color: #b0c4b0;
+  color: var(--c-text-soft, #b0c4b0);
   margin: 0 4px;
 }
 
 .currentCategory {
-  color: #4ade80;
+  color: var(--c-green, #4ade80);
 }
 
 .productName {
@@ -237,13 +237,13 @@
   font-weight: 700;
   line-height: 1.2;
   margin: 0;
-  color: #f0f4f0;
+  color: var(--c-text, #f0f4f0);
   letter-spacing: -0.02em;
 }
 
 .productDescription {
   font-size: 13px;
-  color: #b0c4b0;
+  color: var(--c-text-soft, #b0c4b0);
   line-height: 1.5;
   margin: 0;
 }
@@ -254,9 +254,9 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
   padding: 16px;
-  background: rgba(74, 222, 128, 0.08);
+  background: rgba(var(--c-accent-rgb, 74, 222, 128), 0.08);
   border-radius: 10px;
-  border: 1px solid rgba(74, 222, 128, 0.15);
+  border: 1px solid rgba(var(--c-line-rgb, 74, 222, 128), 0.15);
 }
 
 .specItem {
@@ -269,14 +269,14 @@
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #b0c4b0;
+  color: var(--c-text-soft, #b0c4b0);
   font-weight: 600;
 }
 
 .specItem span {
   font-size: 16px;
   font-weight: 600;
-  color: #4ade80;
+  color: var(--c-green, #4ade80);
 }
 
 /* SPECIFICATIONS SECTION */
@@ -294,12 +294,12 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #f0f4f0;
+  color: var(--c-text, #f0f4f0);
   margin: 0;
 }
 
 .greenDot {
-  color: #4ade80;
+  color: var(--c-green, #4ade80);
   font-size: 12px;
 }
 
@@ -314,22 +314,22 @@
   grid-template-columns: 1fr 1fr;
   gap: 12px;
   padding: 12px;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(var(--c-fg-rgb, 255, 255, 255), 0.03);
   border-radius: 8px;
-  border: 1px solid rgba(74, 222, 128, 0.1);
+  border: 1px solid rgba(var(--c-line-rgb, 74, 222, 128), 0.1);
 }
 
 .specKey {
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #b0c4b0;
+  color: var(--c-text-soft, #b0c4b0);
   font-weight: 500;
 }
 
 .specValue {
   font-size: 12px;
-  color: #f0f4f0;
+  color: var(--c-text, #f0f4f0);
   font-weight: 600;
   text-align: right;
 }
@@ -346,8 +346,8 @@
   align-items: flex-start;
   gap: 12px;
   padding: 14px;
-  background: rgba(74, 222, 128, 0.1);
-  border: 1px solid rgba(74, 222, 128, 0.2);
+  background: rgba(var(--c-accent-rgb, 74, 222, 128), 0.1);
+  border: 1px solid rgba(var(--c-line-rgb, 74, 222, 128), 0.2);
   border-radius: 10px;
 }
 
@@ -360,13 +360,13 @@
 .warrantyBadge h4 {
   font-size: 13px;
   font-weight: 600;
-  color: #4ade80;
+  color: var(--c-green, #4ade80);
   margin: 0 0 2px 0;
 }
 
 .warrantyBadge p {
   font-size: 11px;
-  color: #b0c4b0;
+  color: var(--c-text-soft, #b0c4b0);
   margin: 0;
 }
 
@@ -388,14 +388,14 @@
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #b0c4b0;
+  color: var(--c-text-soft, #b0c4b0);
   font-weight: 600;
 }
 
 .price {
   font-size: 36px;
   font-weight: 700;
-  color: #4ade80;
+  color: var(--c-green, #4ade80);
 }
 
 .quoteBtn {
@@ -403,8 +403,8 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  background: #22c55e;
-  color: #000;
+  background: var(--c-green-bright, #22c55e);
+  color: var(--c-on-accent, #000);
   border: none;
   padding: 13px 32px;
   border-radius: 8px;
@@ -417,12 +417,12 @@
 }
 
 .quoteBtn:hover {
-  background: #4ade80;
+  background: var(--c-green, #4ade80);
   transform: translateX(4px);
 }
 
 .quoteBtn.added {
-  background: #4ade80;
+  background: var(--c-green, #4ade80);
 }
 
 .arrow {

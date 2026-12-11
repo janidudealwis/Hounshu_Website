@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useRef } from "react";
 import { Link } from "react-router-dom";
-import ScrollReveal from "./ScrollReveal";
+import { useGSAP } from "@gsap/react";
+import { gsap } from "../lib/gsapSetup";
 import styles from "./Footer.module.css";
 
 const quickLinks = [
@@ -17,18 +18,88 @@ const supportLinks = [
 ];
 
 const Footer = () => {
+  const footerRef = useRef(null);
+
+  useGSAP(
+    () => {
+      const root = footerRef.current;
+      if (!root) return;
+
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: root,
+            start: "top 88%",
+            toggleActions: "play none none none",
+          },
+          defaults: { ease: "expo.out" },
+        });
+
+        tl.from(`.${styles.brand} > *`, {
+          opacity: 0,
+          y: 24,
+          duration: 0.45,
+          stagger: 0.06,
+        })
+          .from(
+            `.${styles.social}`,
+            {
+              opacity: 0,
+              scale: 0,
+              rotation: -90,
+              duration: 0.45,
+              stagger: 0.05,
+              ease: "back.out(1.6)",
+            },
+            "-=0.25",
+          )
+          .from(
+            `.${styles.col}`,
+            { opacity: 0, y: 24, duration: 0.45, stagger: 0.08 },
+            "-=0.45",
+          )
+          .from(
+            `.${styles.col} li, .${styles.col} .${styles.address}, .${styles.col} .${styles.phone}`,
+            { opacity: 0, y: 14, duration: 0.35, stagger: 0.025 },
+            "-=0.5",
+          )
+          .from(
+            `.${styles.bottom} > *`,
+            { opacity: 0, y: 16, duration: 0.4, stagger: 0.06 },
+            "-=0.25",
+          );
+
+        // Social icon hover micro-interaction
+        const socials = root.querySelectorAll(`.${styles.social}`);
+        socials.forEach((s) => {
+          const yTo = gsap.quickTo(s, "y", { duration: 0.25, ease: "power3.out" });
+          const onEnter = () => yTo(-4);
+          const onLeave = () => yTo(0);
+          s.addEventListener("pointerenter", onEnter);
+          s.addEventListener("pointerleave", onLeave);
+        });
+      });
+    },
+    { scope: footerRef },
+  );
+
   return (
-    <footer className={styles.footer}>
-      <ScrollReveal direction="up" delay={0.2} threshold={0.05}>
-        <div className={styles.container}>
-          <div className={styles.top}>
+    <footer className={styles.footer} ref={footerRef}>
+      <div className={styles.container}>
+        <div className={styles.top}>
           {/* Brand */}
           <div className={styles.brand}>
             <div className={styles.logo}>
               <img
-                src="/logo.png"
+                src="/logo.webp"
                 alt="Honshu Enterprises"
                 className={styles.logoImg}
+                width="160"
+                height="40"
+                loading="lazy"
+                decoding="async"
               />
               <span className={styles.logoText}>
                 <span className={styles.logoHonshu}>Honshu</span>
@@ -143,13 +214,17 @@ const Footer = () => {
           <p className={styles.designedBy}>
             Designed and Developed by{" "}
             <a
-              href="https://updayte.vercel.app/"
+              href="https://www.updayte.co"
               target="_blank"
               rel="noopener noreferrer"
             >
               <img
-                src="/logo-pill.png"
+                src="/logo-pill.webp"
                 alt="Updayte"
+                width="60"
+                height="20"
+                loading="lazy"
+                decoding="async"
                 style={{
                   height: "20px",
                   width: "auto",
@@ -168,9 +243,8 @@ const Footer = () => {
           </div>
         </div>
       </div>
-    </ScrollReveal>
-  </footer>
-);
+    </footer>
+  );
 };
 
 export default Footer;

@@ -57,7 +57,7 @@ const WhyChooseAbout = () => {
                               height="16"
                               viewBox="0 0 24 24"
                               fill="none"
-                              stroke="#22c55e"
+                              style={{ stroke: "var(--c-green-bright, #22c55e)" }}
                               strokeWidth="2.5"
                               strokeLinecap="round"
                               strokeLinejoin="round"

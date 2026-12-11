@@ -1,46 +1,36 @@
-import React from "react";
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import React, { useRef } from "react";
+import { useGSAP } from "@gsap/react";
+import { gsap } from "../lib/gsapSetup";
 
-// Exponential-out: fast start → graceful deceleration. Feels natural and snappy.
-const EASE_EXPO = [0.16, 1, 0.3, 1];
-// Smooth ease-out for opacity — slightly faster than transform so the element
-// "arrives" visually before it fully settles, which reads as crisp.
-const EASE_FADE = [0.4, 0, 0.2, 1];
+const getFrom = (direction, distance) => {
+  switch (direction) {
+    case "up":    return { opacity: 0, y: distance };
+    case "down":  return { opacity: 0, y: -distance };
+    case "left":  return { opacity: 0, x: -distance };
+    case "right": return { opacity: 0, x: distance };
+    case "scale": return { opacity: 0, scale: 0.94 };
+    case "fade":
+    default:      return { opacity: 0 };
+  }
+};
 
-const buildVariants = (direction, distance, duration, delay) => {
-  const moveTx = { duration, delay, ease: EASE_EXPO };
-  const fadeTx = { duration: duration * 0.6, delay, ease: EASE_FADE };
-
-  const hidden = {
-    up:    { opacity: 0, y: distance },
-    down:  { opacity: 0, y: -distance },
-    left:  { opacity: 0, x: -distance },
-    right: { opacity: 0, x: distance },
-    fade:  { opacity: 0 },
-    scale: { opacity: 0, scale: 0.94 },
-  };
-
-  const visible = {
-    up:    { opacity: 1, y: 0,      transition: { ...moveTx, opacity: fadeTx } },
-    down:  { opacity: 1, y: 0,      transition: { ...moveTx, opacity: fadeTx } },
-    left:  { opacity: 1, x: 0,      transition: { ...moveTx, opacity: fadeTx } },
-    right: { opacity: 1, x: 0,      transition: { ...moveTx, opacity: fadeTx } },
-    fade:  { opacity: 1,            transition: fadeTx },
-    scale: { opacity: 1, scale: 1,  transition: { ...moveTx, opacity: fadeTx } },
-  };
-
-  return {
-    hidden: hidden[direction] ?? hidden.fade,
-    visible: visible[direction] ?? visible.fade,
-  };
+const getTo = (direction) => {
+  switch (direction) {
+    case "up":
+    case "down":  return { opacity: 1, y: 0 };
+    case "left":
+    case "right": return { opacity: 1, x: 0 };
+    case "scale": return { opacity: 1, scale: 1 };
+    case "fade":
+    default:      return { opacity: 1 };
+  }
 };
 
 const ScrollReveal = ({
   children,
   direction = "up",
   delay = 0,
-  duration = 0.5,
+  duration = 0.45,
   distance = 18,
   once = true,
   threshold = 0.1,
@@ -48,25 +38,36 @@ const ScrollReveal = ({
   ...props
 }) => {
   const ref = useRef(null);
-  const isInView = useInView(ref, {
-    threshold,
-    once,
-    margin: "0px 0px 80px 0px",
-  });
 
-  const variants = buildVariants(direction, distance, duration, delay);
+  useGSAP(
+    () => {
+      if (!ref.current) return;
+
+      const startY = 100 - threshold * 100;
+      const from = getFrom(direction, distance);
+      const to = getTo(direction);
+
+      gsap.set(ref.current, from);
+
+      gsap.to(ref.current, {
+        ...to,
+        duration,
+        delay,
+        ease: "expo.out",
+        scrollTrigger: {
+          trigger: ref.current,
+          start: `top ${startY}%`,
+          toggleActions: once ? "play none none none" : "play reverse play reverse",
+        },
+      });
+    },
+    { scope: ref, dependencies: [direction, delay, duration, distance, once, threshold] },
+  );
 
   return (
-    <motion.div
-      ref={ref}
-      initial="hidden"
-      animate={isInView ? "visible" : "hidden"}
-      variants={variants}
-      className={className}
-      {...props}
-    >
+    <div ref={ref} className={className} {...props}>
       {children}
-    </motion.div>
+    </div>
   );
 };
 

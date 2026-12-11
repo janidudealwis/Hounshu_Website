@@ -24,13 +24,92 @@
   --card-hover-bg: rgba(74, 222, 128, 0.04);
   --shimmer: linear-gradient(to right, transparent, rgba(74, 222, 128, 0.4), transparent);
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Scrollbar */
+  --scroll-thumb: #4ade80;
+  --scroll-thumb-hover: #22c55e;
+  --scroll-track: #070d07;
+}
+
+/* ── Light theme ────────────────────────────────────────────────────
+   Component CSS uses var(--c-*, <dark color>): the --c-* tokens exist only
+   here, so dark mode falls back to the original colors untouched.
+   --c-flat-* replace background gradients with flat values in light mode. */
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Text */
+  --c-text: #0f1a14;
+  --c-text-soft: #334139;
+  --c-text-muted: #56655c;
+  --c-text-subtle: #6f7e75;
+  --c-text-faint: #7c8a82;
+
+  /* Brand green, darkened for contrast on white (AA) */
+  --c-green: #15803d;
+  --c-green-bright: #166534;
+  --c-green-dim: #14532d;
+  --c-green-pale: #166534;
+  --c-on-accent: #ffffff;
+
+  /* Surfaces */
+  --c-bg: #f8faf9;
+  --c-bg-deep: #f1f5f2;
+  --c-surface: #ffffff;
+  --c-danger: #dc2626;
+  --c-danger-soft: #b91c1c;
+
+  /* RGB channels for translucent colors */
+  --c-accent-rgb: 21, 128, 61;
+  --c-fg-rgb: 15, 26, 20;
+  --c-bg-rgb: 248, 250, 249;
+  --c-bg-deep-rgb: 241, 245, 242;
+  --c-surface-rgb: 255, 255, 255;
+  --c-surface-a: 1;
+  --c-media-rgb: 241, 245, 242;
+  --c-line-rgb: 12, 38, 22;
+
+  /* Glows become soft shadows; text glows are removed */
+  --c-glow-rgb: 21, 128, 61;
+  --c-glow-k: 0.3;
+  --c-text-glow-k: 0;
+  --c-shadow-rgb: 16, 32, 22;
+  --c-shadow-k: 0.22;
+
+  /* Gradient replacements */
+  --c-flat-none: none;
+  --c-flat-accent: #15803d;
+  --c-flat-accent-hover: #166534;
+  --c-flat-line: rgba(12, 38, 22, 0.12);
+  --c-flat-surface: #ffffff;
+  --c-flat-tint: #eef6f0;
+
+  /* Shared tokens from :root */
+  --green: #15803d;
+  --green-bright: #166534;
+  --green-dim: #14532d;
+  --bg-dark: #f8faf9;
+  --bg-card: #ffffff;
+  --bg-card2: #ffffff;
+  --text-white: #0f1a14;
+  --text-muted: #56655c;
+  --border: rgba(12, 38, 22, 0.12);
+  --border-section: 1px solid rgba(12, 38, 22, 0.08);
+  --border-subtle: rgba(12, 38, 22, 0.1);
+  --border-hover: rgba(21, 128, 61, 0.4);
+  --card-hover-bg: rgba(21, 128, 61, 0.04);
+  --shimmer: rgba(21, 128, 61, 0.5);
+
+  --scroll-thumb: #c3cdc7;
+  --scroll-thumb-hover: #15803d;
+  --scroll-track: #f1f5f2;
 }
 
 html {
   /* scroll-behavior handled by Lenis */
   /* Scrollbar styling */
   scrollbar-width: thin;
-  scrollbar-color: #4ade80 #070d07;
+  scrollbar-color: var(--scroll-thumb) var(--scroll-track);
 }
 
 /* WebKit browsers (Chrome, Safari, Edge) scrollbar */
@@ -40,17 +119,17 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-  background: #070d07;
+  background: var(--scroll-track);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #4ade80;
+  background: var(--scroll-thumb);
   border-radius: 4px;
   transition: background 0.2s ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #22c55e;
+  background: var(--scroll-thumb-hover);
 }
 
 body {

@@ -12,7 +12,7 @@ const services = [
         height="28"
         viewBox="0 0 24 24"
         fill="none"
-        stroke="#4ade80"
+        style={{ stroke: "var(--c-green, #4ade80)" }}
         strokeWidth="2"
       >
         <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z" />
@@ -31,7 +31,7 @@ const services = [
         height="28"
         viewBox="0 0 24 24"
         fill="none"
-        stroke="#4ade80"
+        style={{ stroke: "var(--c-green, #4ade80)" }}
         strokeWidth="2"
       >
         <polyline points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5 12 3" />
@@ -52,7 +52,7 @@ const services = [
         height="28"
         viewBox="0 0 24 24"
         fill="none"
-        stroke="#4ade80"
+        style={{ stroke: "var(--c-green, #4ade80)" }}
         strokeWidth="2"
       >
         <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />

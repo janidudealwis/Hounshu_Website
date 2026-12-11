@@ -12,7 +12,6 @@ import WhyChoose from "./components/WhyChoose";
 import CTA from "./components/CTA";
 import Footer from "./components/Footer";
 import ScrollProgress from "./components/ScrollProgress";
-import ScrollReveal from "./components/ScrollReveal";
 import ProtectedRoute from "./components/ProtectedRoute";
 import useScrollToTop from "./hooks/useScrollToTop";
 
@@ -35,21 +34,11 @@ function Home() {
       />
       <ScrollProgress />
       <Navbar />
-      <ScrollReveal direction="up" delay={0.2}>
-        <Hero />
-      </ScrollReveal>
-      <ScrollReveal direction="up" delay={0.4}>
-        <EquipmentCategories />
-      </ScrollReveal>
-      <ScrollReveal direction="up" delay={0.6}>
-        <WhyChoose />
-      </ScrollReveal>
-      <ScrollReveal direction="up" delay={0.8}>
-        <CTA />
-      </ScrollReveal>
-      <ScrollReveal direction="up" delay={1.0}>
-        <Footer />
-      </ScrollReveal>
+      <Hero />
+      <EquipmentCategories />
+      <WhyChoose />
+      <CTA />
+      <Footer />
     </LenisProvider>
   );
 }

@@ -5,13 +5,13 @@
   right: 0;
   height: 2px;
   z-index: 9999;
-  background: rgba(74, 222, 128, 0.1);
+  background: rgba(var(--c-accent-rgb, 74, 222, 128), 0.1);
 }
 
 .bar {
   height: 100%;
-  background: linear-gradient(90deg, #22c55e, #4ade80);
-  box-shadow: 0 0 10px rgba(74, 222, 128, 0.6);
+  background: var(--c-flat-accent, linear-gradient(90deg, var(--c-green-bright, #22c55e), var(--c-green, #4ade80)));
+  box-shadow: 0 0 10px rgba(var(--c-glow-rgb, 74, 222, 128), calc(0.6 * var(--c-glow-k, 1)));
   transition: width 0.08s linear;
   border-radius: 0 2px 2px 0;
 }

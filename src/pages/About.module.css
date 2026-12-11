@@ -1,6 +1,6 @@
 .pageWrapper {
   position: relative;
-  background: #070d07;
+  background: var(--c-bg-deep, #070d07);
   overflow: hidden;
   min-height: 100vh;
 }
@@ -11,11 +11,11 @@
   left: -250px;
   width: 900px;
   height: 900px;
-  background: radial-gradient(
+  background: var(--c-flat-none, radial-gradient(
     circle,
-    rgba(74, 222, 128, 0.15) 0%,
-    rgba(7, 13, 7, 0) 65%
-  );
+    rgba(var(--c-accent-rgb, 74, 222, 128), 0.15) 0%,
+    rgba(var(--c-bg-deep-rgb, 7, 13, 7), 0) 65%
+  ));
   filter: blur(100px);
   z-index: 0;
   pointer-events: none;
@@ -27,11 +27,11 @@
   right: -350px;
   width: 1100px;
   height: 1100px;
-  background: radial-gradient(
+  background: var(--c-flat-none, radial-gradient(
     circle,
-    rgba(74, 222, 128, 0.1) 0%,
-    rgba(7, 13, 7, 0) 65%
-  );
+    rgba(var(--c-accent-rgb, 74, 222, 128), 0.1) 0%,
+    rgba(var(--c-bg-deep-rgb, 7, 13, 7), 0) 65%
+  ));
   filter: blur(110px);
   z-index: 0;
   pointer-events: none;
@@ -43,11 +43,11 @@
   left: -250px;
   width: 900px;
   height: 900px;
-  background: radial-gradient(
+  background: var(--c-flat-none, radial-gradient(
     circle,
-    rgba(74, 222, 128, 0.12) 0%,
-    rgba(7, 13, 7, 0) 65%
-  );
+    rgba(var(--c-accent-rgb, 74, 222, 128), 0.12) 0%,
+    rgba(var(--c-bg-deep-rgb, 7, 13, 7), 0) 65%
+  ));
   filter: blur(110px);
   z-index: 0;
   pointer-events: none;

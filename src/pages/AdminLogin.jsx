@@ -10,11 +10,11 @@ import styles from "./AdminLogin.module.css";
 import useScrollToTop from "../hooks/useScrollToTop";
 import SEO from "../components/SEO";
 
-// Rate limiter: 5 attempts per 15 minutes
+// Local rate limiter — defence in depth on top of Supabase's own limits.
 const loginRateLimiter = new RateLimiter(5, 15 * 60 * 1000);
 
 export default function AdminLogin() {
-  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -29,31 +29,35 @@ export default function AdminLogin() {
     setIsLoading(true);
 
     try {
-      if (!username || !password) {
+      if (!email || !password) {
         setError("Please fill in all fields");
         setIsLoading(false);
         return;
       }
 
-      // Check rate limiting
-      const identifier = `login_${username}`;
+      const identifier = `login_${email.toLowerCase()}`;
       if (!loginRateLimiter.isAllowed(identifier)) {
-        const remainingTime = Math.ceil(loginRateLimiter.getRemainingTime(identifier) / 60000);
-        setError(`Too many failed attempts. Please try again in ${remainingTime} minutes.`);
+        const remainingTime = Math.ceil(
+          loginRateLimiter.getRemainingTime(identifier) / 60000,
+        );
+        setError(
+          `Too many attempts. Please try again in ${remainingTime} minutes.`,
+        );
         setIsLoading(false);
         return;
       }
 
-      const success = login(username, password);
+      const result = await login(email, password);
 
-      if (success) {
-        // Reset rate limiter on successful login
+      if (result.ok) {
         loginRateLimiter.reset(identifier);
         navigate("/admin/dashboard");
       } else {
-        setError("Invalid username or password");
+        // Generic message — don't leak whether the email exists.
+        setError("Invalid credentials.");
       }
     } catch (err) {
+      console.error("Admin login error:", err);
       setError("An error occurred. Please try again.");
     } finally {
       setIsLoading(false);
@@ -73,17 +77,18 @@ export default function AdminLogin() {
 
             <form onSubmit={handleSubmit} className={styles.form}>
               <div className={styles.formGroup}>
-                <label htmlFor="username" className={styles.label}>
-                  Username
+                <label htmlFor="email" className={styles.label}>
+                  Email
                 </label>
                 <input
-                  type="text"
-                  id="username"
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                  placeholder="admin"
+                  type="email"
+                  id="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="admin@honshuenterprisescoltd.com"
                   className={styles.input}
                   disabled={isLoading}
+                  autoComplete="email"
                 />
               </div>
 
@@ -99,6 +104,7 @@ export default function AdminLogin() {
                   placeholder="Enter password"
                   className={styles.input}
                   disabled={isLoading}
+                  autoComplete="current-password"
                 />
               </div>
 
@@ -114,7 +120,7 @@ export default function AdminLogin() {
             </form>
 
             <p className={styles.footer}>
-              Secure admin area - Unauthorized access is prohibited
+              Secure admin area — unauthorized access is prohibited.
             </p>
           </div>
         </div>

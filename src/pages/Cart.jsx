@@ -23,21 +23,34 @@ const Cart = () => {
   } = useCart();
   const [customerName, setCustomerName] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
+  const [website, setWebsite] = useState(""); // honeypot
   const [isLoading, setIsLoading] = useState(false);
   const [showCheckoutForm, setShowCheckoutForm] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
 
   useScrollToTop();
 
   const handleCheckout = async () => {
+    setErrorMessage("");
+
+    // Honeypot — silently drop bot submissions.
+    if (website) {
+      setShowCheckoutForm(false);
+      setCustomerName("");
+      setPhoneNumber("");
+      setWebsite("");
+      return;
+    }
+
     // Enhanced Validation
     if (!isValidLength(customerName, 2, 100)) {
-      alert("Please enter a valid name (2-100 characters)");
+      setErrorMessage("Please enter a valid name (2–100 characters).");
       return;
     }
     if (!isValidPhone(phoneNumber)) {
-      alert("Please enter a valid phone number (10-15 digits)");
+      setErrorMessage("Please enter a valid phone number (10–15 digits).");
       return;
     }
 
@@ -48,36 +61,27 @@ const Cart = () => {
       const sanitizedName = sanitizeInput(customerName.trim());
       const sanitizedPhone = sanitizeInput(phoneNumber.trim());
 
-      // 1. Insert order into orders table
-      const { data: orderData, error: orderError } = await supabase
-        .from("orders")
-        .insert([
-          {
-            customer_name: sanitizedName,
-            phone: sanitizedPhone,
-          },
-        ])
-        .select("id");
-
-      if (orderError) throw new Error(orderError.message);
-
-      const orderId = orderData[0].id;
-
-      // 2. Insert order items into order_items table
-      const orderItems = cartItems.map((item) => ({
-        order_id: orderId,
+      // 1. Create order + items atomically via SECURITY DEFINER RPC.
+      // This replaces the previous two unsynchronised INSERTs that could
+      // leave half-created orders behind.
+      const rpcItems = cartItems.map((item) => ({
         product_id: item.id,
         product_name: sanitizeInput(item.name),
         quantity: item.quantity,
       }));
 
-      const { error: itemsError } = await supabase
-        .from("order_items")
-        .insert(orderItems);
+      const { data: orderId, error: rpcError } = await supabase.rpc(
+        "create_order",
+        {
+          p_customer_name: sanitizedName,
+          p_phone: sanitizedPhone,
+          p_items: rpcItems,
+        },
+      );
 
-      if (itemsError) throw new Error(itemsError.message);
+      if (rpcError) throw new Error(rpcError.message);
 
-      // 3. Generate WhatsApp message
+      // 2. Generate WhatsApp message
       const itemsList = cartItems
         .map((item) => `• ${sanitizeInput(item.name)} × ${item.quantity}`)
         .join("\n");
@@ -94,14 +98,11 @@ Please contact us for pricing and availability.`;
       // 4. Encode message
       const encodedMessage = encodeURIComponent(message);
 
-      // 5. Clear cart after successful order
-      clearCart();
-
-      // 6. Get WhatsApp phone from environment variable
+      // 5. Get WhatsApp phone from environment variable
       const whatsappPhone =
-        import.meta.env.VITE_WHATSAPP_PHONE || "94701400093";
+        import.meta.env.VITE_WHATSAPP_PHONE || "817017488956";
 
-      // 7. Open WhatsApp
+      // 6. Open WhatsApp
       const whatsappURL = `https://wa.me/${whatsappPhone}?text=${encodedMessage}`;
       window.open(whatsappURL, "_blank");
 
@@ -110,13 +111,18 @@ Please contact us for pricing and availability.`;
       setCustomerName("");
       setPhoneNumber("");
 
-      // Show success modal
+      // Show success modal. Cart is intentionally NOT cleared here — it's
+      // cleared when the user closes the modal, so a closed/blocked WhatsApp
+      // tab doesn't leave the user with an empty cart and no message sent.
       setSuccessMessage(
         `Order ${orderId} created successfully! WhatsApp is opening...`,
       );
       setShowSuccessModal(true);
     } catch (error) {
-      alert(`Error processing order: ${error.message}`);
+      console.error("Order submission failed:", error);
+      setErrorMessage(
+        "Sorry — we couldn't process your order right now. Please try again or contact us directly.",
+      );
     } finally {
       setIsLoading(false);
     }
@@ -252,6 +258,43 @@ Please contact us for pricing and availability.`;
               ) : (
                 <div className={styles.checkoutForm}>
                   <h3>Billing Information</h3>
+                  {/* Honeypot — hidden from real users. */}
+                  <div
+                    aria-hidden="true"
+                    style={{
+                      position: "absolute",
+                      left: "-9999px",
+                      width: "1px",
+                      height: "1px",
+                      overflow: "hidden",
+                    }}
+                  >
+                    <label htmlFor="cart-hp-website">
+                      Leave this field empty
+                    </label>
+                    <input
+                      type="text"
+                      id="cart-hp-website"
+                      name="website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={website}
+                      onChange={(e) => setWebsite(e.target.value)}
+                    />
+                  </div>
+                  {errorMessage && (
+                    <div role="alert" style={{
+                      padding: "10px 12px",
+                      marginBottom: "10px",
+                      borderRadius: "6px",
+                      background: "rgba(220, 38, 38, 0.08)",
+                      border: "1px solid rgba(220, 38, 38, 0.35)",
+                      color: "#b91c1c",
+                      fontSize: "0.9rem",
+                    }}>
+                      {errorMessage}
+                    </div>
+                  )}
                   <input
                     type="text"
                     placeholder="Full Name"
@@ -316,7 +359,10 @@ Please contact us for pricing and availability.`;
       <SuccessModal
         isOpen={showSuccessModal}
         message={successMessage}
-        onClose={() => setShowSuccessModal(false)}
+        onClose={() => {
+          setShowSuccessModal(false);
+          clearCart();
+        }}
       />
     </LenisProvider>
   );

@@ -1,7 +1,7 @@
 import React from "react";
 import ScrollReveal from "../ScrollReveal";
 import styles from "./AboutHero.module.css";
-import AboutImage from "../../../AboutImage.png";
+import AboutImage from "../../assets/AboutImage.webp";
 
 const stats = [
   { value: "50+", label: "Years of Experience" },
@@ -64,6 +64,10 @@ const AboutHero = () => {
                 src={AboutImage}
                 alt="Honshu Enterprises industrial equipment"
                 className={styles.image}
+                loading="lazy"
+                decoding="async"
+                width="1715"
+                height="608"
               />
               <div className={styles.imageOverlay} />
             </div>

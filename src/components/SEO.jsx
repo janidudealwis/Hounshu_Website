@@ -1,7 +1,7 @@
 import { Helmet } from "react-helmet-async";
 
 const SITE_NAME = "Honshu Enterprises";
-const BASE_URL = "https://honshuenterprises.lk";
+const BASE_URL = "https://www.honshuenterprisescoltd.com";
 const DEFAULT_IMAGE = `${BASE_URL}/og-image.jpg`;
 
 export default function SEO({
@@ -15,7 +15,7 @@ export default function SEO({
 }) {
   const fullTitle = title
     ? `${title} | ${SITE_NAME}`
-    : `${SITE_NAME} – Japanese Industrial Equipment Sri Lanka`;
+    : `${SITE_NAME} – Japanese Industrial Equipment Japan`;
 
   const canonicalUrl = canonical ? `${BASE_URL}${canonical}` : null;
 
@@ -33,7 +33,7 @@ export default function SEO({
       {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
       <meta property="og:image" content={image} />
       <meta property="og:site_name" content={SITE_NAME} />
-      <meta property="og:locale" content="en_LK" />
+      <meta property="og:locale" content="en_JP" />
 
       {/* Twitter Card */}
       <meta name="twitter:card" content="summary_large_image" />

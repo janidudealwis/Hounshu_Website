@@ -1,0 +1,247 @@
+1. Denyo 18 LS specs:
+- Model: TLG-18LSY
+- Rated Output:
+    - Continuous: 15.0/18.0 kVA
+    - Standby: 16.5/19.8 kVA
+- Voltage: 190-240V / 380-480V
+- Power Factor: Three Phase 0.8
+- Engine: Yanmar 3-3TNV76G
+- Fuel: Diesel
+- Tank Capacity: 51L
+- Dimensions: 1,400 x 690 x 930 mm
+- Weight: 440 kg
+- Sound Level: 67 dB (from 7m)
+- Emission Regulation: Tier 3 (Japanese regulation)
+
+
+2. Denyo 45 LS specs:
+- Rated Output: Continuous 37/45 kVA, Standby 38.9/47.3 kVA
+- Voltage: 190-240V / 380-480V
+- Power Factor: Three Phase 0.8
+- Engine: Isuzu BB-4JG1T
+- Fuel: Diesel
+- Tank Capacity: 100L
+- Dimensions: 1900 x 880 x 1250 mm
+- Weight: 960 kg
+- Sound Level: 60/62 dB (from 7m)
+
+3. Denyo 15 kVA soundproof generator specs:
+- Model: DCA-15LSK
+- Rated Output:
+    - Continuous: 12.5/15 kVA
+    - Standby: 13.8/16.5 kVA
+- Voltage: 190-240V / 380-480V
+- Power Factor: Three Phase 0.8
+- Engine: Kubota D1703-K3A diesel engine
+- Fuel Tank Capacity: 62L
+- Dimensions: 1390 x 650 x 900 mm
+- Weight: 516 kg
+- Sound Level: 60 dB (from 7m) at 50Hz, 63 dB at 60Hz
+
+
+4. Nissan 2-ton electric (battery) forklift, typically designated as a Nissan 2.0 ton (20 series) electric forklift. Here are the common specifications for this type of model:
+
+1. Capacity: 2,000 kg (2 tons) at 500 mm load center.
+2. Power source: Electric battery operation.
+3. Lift height: Usually 3–4 meters (standard mast models).
+4. Mast type: Standard duplex or triplex, depending on version.
+5. Battery: Lead-acid or lithium-ion, typically 48V or 80V systems.
+6. Dimensions: Approximate overall length ≈ 3.2 m, width ≈ 1.1 m, height (with mast lowered) ≈ 2.1 m.
+7. Speed: Travel speed ~12–15 km/h; lift speed ~0.4–0.5 m/s.
+8. Weight: Operating weight around 3,500–4,000 kg.
+9. Applications: Indoor warehousing, manufacturing, and material handling where emissions-free operation is required.
+
+
+5. The tractor in the image is a Sunshine ZL1-20, often associated with Kubota-style designs. Here are the typical specifications for a Sunshine ZL1-20 tractor:
+
+- Engine: 20 HP diesel engine.
+- Transmission: 8 forward + 2 reverse gears (or 6F + 2R in some models).
+- PTO: 540 RPM, independent or live PTO.
+- Hydraulics: 3-point hitch, typically with a lifting capacity of ~600 kg.
+- Dimensions: Length ≈ 2.8 m, width ≈ 1.3 m, height ≈ 2.2 m (varies by configuration).
+- Weight: Around 1,100–1,300 kg.
+- Tires: Agricultural pattern, usually 6.00-16 front & 9.5-24 rear (as seen in the photo).
+
+
+6. The Denyo 125 US is a ultra silent diesel generator with typical specifications like:
+
+- Rated output: 125 kVA / 100 kW
+- Voltage: 3-phase 400/230V
+- Frequency: 50 Hz
+- Engine: Diesel, water-cooled
+- Sound level: <70 dB(A) at 7m (ultra silent design)
+- Dimensions & weight: varies by model (check manual for exact figures)
+- Features: automatic voltage regulation, silent canopy, overload protection
+
+
+7. Airman SDG 150 generator specs:
+- Prime Output: 125/150 kVA
+- Standby Output: 137.5/165 kVA
+- Voltage: 200/400V or 220/440V (3-phase), 100/110V (single-phase)
+- Engine: HINO J08C-UP or ISUZU BH-6HK1X diesel engine
+- Fuel Tank: 250L
+- Dimensions: 2990 x 1180 x 1480 mm (HINO engine), 3190 x 1180 x 1470 mm (ISUZU engine)
+- Weight: 2180-2200 kg (dry), 2430-2480 kg (operating)
+- Sound Level: 63-66 dB(A)
+
+
+8. The generator in the image is an Airman SDG125 EQ (125 kVA silent diesel generator). Here are its typical specs:
+- Prime Output: 125 kVA (100 kW)
+- Standby Output: 137.5 kVA (110 kW)
+- Voltage: 200/400V (3-phase), 100/110V (single-phase)
+- Engine: HINO J05C or ISUZU diesel engine (water-cooled, 4-cycle)
+- Fuel Tank: 250 L
+- Dimensions: ≈ 2990 × 1180 × 1480 mm
+- Weight: ≈ 2180 kg (dry)
+- Noise Level: 63–66 dB(A) (ultra-silent)
+
+
+9. The Airman SDG25 is a diesel brushless generator with the following typical specifications (general industry data, as exact specs can vary by region or model revision):
+
+- Model: SDG25
+- Type: Diesel brushless generator
+- Power output: Usually around 20–25 kVA (kilovolt-amperes)
+- Engine: Diesel engine, typically water-cooled
+- Voltage: Commonly 220/380 V, 3-phase output
+- Frequency: 50/60 Hz
+- Noise level: Often designed for low noise operation (enclosed canopy)
+- Features: Brushless alternator, automatic voltage regulation (AVR), emergency backup power capability
+- Application: Suitable for construction sites, industrial backup, or emergency power supply
+
+
+10. The Airman SDG220 is a diesel generator with the following typical specifications (model specs may vary by region or configuration):
+
+- Rated power: 220 kVA / 176 kW
+- Voltage: 400/230 V (3-phase)
+- Frequency: 50 Hz
+- Engine: Diesel, typically a water-cooled 4-stroke engine
+- Control: Electronic governor & digital controller (EQ indicates electronic quality control)
+- Noise level: Usually around 70–75 dB(A) for canopy models
+- Dimensions: Approx. 3,000 × 1,150 × 1,650 mm (L × W × H)
+- Weight: Roughly 2,500–3,000 kg
+
+
+11. The Airman SDG500 is a diesel generator with the following typical specifications (exact specs may vary by region or model version):
+
+- Rated power: 500 kVA / 400 kW
+- Voltage: 400/230 V, 3‑phase
+- Frequency: 50 Hz (or 60 Hz depending on market)
+- Engine: Diesel, typically a water‑cooled, four‑stroke industrial engine
+- Control: Electronic governor & automatic voltage regulator (AVR)
+- Dimensions: Approximately 3 m × 1.4 m × 1.8 m (L × W × H)
+- Weight: Around 4,000 kg
+- Features: Sound‑attenuated canopy, emergency stop, digital controller (EQ series indicates advanced electronic monitoring)
+
+12. The Denyo 1100 kVA class soundproof generators, primarily the DCA-1100SPK (Komatsu engine) and DCA-1100SPM2 (Mitsubishi engine), are high-capacity, sound-suppressed diesel generators designed for heavy-duty industrial, mining, and emergency backup applications.Key Specifications (DCA-1100SPK & DCA-1100SPM2)Prime Output Rating: 1000 kVA (50Hz) / 1100 kVA (60Hz).Standby Output Rating: 1100 kVA (50Hz) / 1210 kVA (60Hz).Voltage: 3-Phase, 4-Wire (380–440V / 380–480V).Power Factor: 0.8 (Lagging).Noise Level (at 7m): 70 dB(A) at 50Hz, 74 dB(A) at 60Hz (SPK Model).Fuel Consumption (75% load): 152 L/h (SPK Model) / 161–188 L/h (SPM2 Model).Fuel Tank Capacity: 600L (SPK) or 800L (SPM2).Dimensions (L x W x H): 6,510mm x 2,200mm x 2,790mm.Dry Weight: 13,000kg (SPK) / 14,180kg (SPM2).Engine SpecificationsDCA-1100SPK: Komatsu SAA12V140 (V12, Turbocharged, Aftercooled).DCA-1100SPM2: Mitsubishi S12H-PTA.Frequency Regulation: Within 5.0%.Voltage Regulation: Within ±0.5%.
+
+
+13. The Denyo 6LSX generator typically has these specifications:
+
+- Rated Power: 5.5 kW (6 kVA) standby / 5.0 kW (5.5 kVA) prime
+- Maximum Output: 6.0 kW (6.6 kVA)
+- Voltage: 220/380 V three‑phase (single‑phase option available)
+- Frequency: 50/60 Hz
+- Engine: Diesel, water‑cooled, with AVR voltage regulation
+- Noise Level: ≈65 dB(A) at 7 m (low‑emission “LSX” design)
+- Dimensions: ≈1,200 mm × 650 mm × 900 mm (L × W × H)
+- Weight: ≈550 kg
+
+14. The Denyo 60 ES is a silent diesel generator with typical specifications like:
+
+- Model: Denyo 60 ES
+- Type: Excellent Silent Generator
+- Power output: usually around 60 kVA (kilovolt-amperes)
+- Engine: diesel engine with soundproof enclosure for low noise
+- Voltage: commonly 400/230 V, 3-phase
+- Control panel: integrated digital controller (visible in the image)
+- Application: backup power for construction sites, events, or industrial use
+
+15. The Denyo 300US is an ultra‑silent generator with the following typical specifications (model‑specific data may vary by region or version):
+
+- Rated output: 300 kVA (kilovolt‑amperes) / 240 kW (kilowatts).
+- Voltage: usually 400/230 V, 3‑phase (check local configuration).
+- Frequency: 50 Hz (common in Sri Lanka).
+- Engine: diesel engine, typically water‑cooled, with automatic voltage regulation.
+- Noise level: < 70 dB(A) at 7 m (ultra‑silent design).
+- Control: digital controller with display for monitoring voltage, frequency, and operating hours.
+- Dimensions: approximately 2,800 × 1,150 × 1,650 mm (L × W × H).
+- Weight: around 2,800 kg.
+
+16. The Denyo 45US is a diesel-powered generator with the following typical specifications (exact specs may vary by model and region):
+
+- Rated Output: 45 kVA (kilovolt-amperes)
+- Power: Approximately 36 kW (kilowatts) for continuous operation
+- Voltage: Usually 400/230 V, 3-phase (check manual for exact configuration)
+- Frequency: 50 Hz or 60 Hz (depends on model and market)
+- Engine: Diesel engine, typically water-cooled, with automatic voltage regulation (AVR)
+- Dimensions & Weight: Around 1,500–1,700 kg (varies by version); exact dimensions are usually given in the manufacturer's data sheet
+- Features: Enclosed in a soundproof canopy, control panel with protection devices, and emergency stop
+
+
+17. The Airman SDG400EQ generator specs are typically:
+
+1. Rated output: 400 kVA / 320 kW (3‑phase).
+2. Voltage: 400/230 V, adjustable via AVR.
+3. Frequency: 50 Hz (60 Hz option available).
+4. Engine: Diesel, water‑cooled 4‑stroke, usually a Cummins or similar industrial engine.
+5. Control system: Electronic governor + digital AVR (EQ series) with LCD monitoring.
+6. Protection: Sound‑attenuated canopy, overload & short‑circuit protection, emergency stop.
+7. Dimensions: ≈ 2.7 m × 1.4 m × 1.7 m (L × W × H).
+8. Weight: ≈ 3,200–3,500 kg (depending on configuration).
+9. Fuel tank: Typically 500–600 L, giving ~8–10 h runtime at full load.
+10. Noise level: < 75 dB(A) at 7 m (sound‑attenuated version).
+
+
+18. The Komatsu WA500 wheel loader typical specs include:
+
+- Engine: Komatsu SAA6D125E-5, 6-cylinder diesel, ~276 hp (206 kW).
+- Operating weight: ≈ 18,600 kg (41,000 lb).
+- Bucket capacity: Standard 4.2 m³ (5.5 yd³), variable depending on attachment.
+- Transmission: Komatsu fully automatic torque converter with lockup, 4 forward/4 reverse speeds.
+- Maximum speed: ≈ 38 km/h (24 mph).
+- Hydraulic system: Load-sensing, high-flow for efficient bucket & lift operations.
+- Dimensions: Length ≈ 9.1 m, width ≈ 3.1 m, height ≈ 3.6 m (varies with configuration)
+
+
+19. The Komatsu WA200 wheel loader typical specs are:
+
+- Engine: Komatsu SAA4D102E-3, 4-cylinder diesel, ~128 hp (95 kW).
+- Operating weight: ≈ 10,800 kg (23,800 lb).
+- Bucket capacity: Standard 2.2 m³ (2.9 yd³), adjustable with attachments.
+- Transmission: Komatsu automatic torque converter with lockup, 4 forward/4 reverse speeds.
+- Maximum speed: ≈ 36 km/h (22 mph).
+- Hydraulic system: Load-sensing for efficient operation of lift and tilt functions.
+- Dimensions: Length ≈ 7.3 m, width ≈ 2.5 m, height ≈ 3.1 m (varies with configuration).
+
+
+20. The Komatsu WA150 is a wheel loader. Here are its typical specifications:
+
+- Model: Komatsu WA150-5 (wheel loader)
+- Engine: Komatsu SAA4D95LE-3, 4-cylinder diesel, 95 hp (71 kW)
+- Operating weight: ≈ 7,500 kg (16,535 lb)
+- Bucket capacity: Standard bucket 1.2–1.5 m³ (1.6–2.0 yd³)
+- Max. lift capacity: ≈ 3,500 kg (7,716 lb)
+- Transmission: Hydrostatic or powershift, 4 forward/4 reverse gears
+- Max. speed: ≈ 38 km/h (24 mph)
+- Dimensions: Length ≈ 6.6 m, width ≈ 2.4 m, height ≈ 3.1 m (cab)
+- Applications: General loading, material handling, construction sites
+
+
+21. The image shows a Yanmar V3 tractor loader. Typical specs for a Yanmar V3 model include:
+
+- Engine: Yanmar diesel engine, usually 3-cylinder, around 38–45 hp.
+- Operating weight: ≈ 4,000–5,000 kg.
+- Loader capacity: typically 0.6–0.8 m³ bucket capacity.
+- Transmission: hydrostatic or gear-driven with multiple forward/reverse speeds.
+- Hydraulics: auxiliary hydraulic circuits for attachments like buckets or forks.
+
+
+22. The machine in the image is a Caterpillar (CAT) compact wheel loader. Typical specs for a CAT compact wheel loader include:
+
+- Engine: CAT diesel engine, usually around 74–95 hp.
+- Operating weight: ~ 8,000–9,500 lb (3,600–4,300 kg).
+- Bucket capacity: 1.0–1.3 m³ (1.3–1.7 yd³).
+- Hydraulic system: High-flow hydraulics for attachments.
+- Transmission: Hydrostatic or powershift, with multiple speed ranges.
+- Dimensions: Length ≈ 18 ft (5.5 m), width ≈ 7 ft (2.1 m), height ≈ 9 ft (2.7 m).
+

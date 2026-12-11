@@ -11,8 +11,16 @@ export const sanitizeInput = (input) => {
 };
 
 export const isValidEmail = (email) => {
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return emailRegex.test(email);
+  if (typeof email !== "string") return false;
+  const trimmed = email.trim();
+  if (trimmed.length < 6 || trimmed.length > 254) return false;
+  // RFC-5322-lite: local-part allows common chars, domain must have a
+  // multi-char TLD, no consecutive dots, no leading/trailing dots in either part.
+  const emailRegex =
+    /^[A-Za-z0-9._%+-]+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)*\.[A-Za-z]{2,}$/;
+  if (!emailRegex.test(trimmed)) return false;
+  if (trimmed.includes("..")) return false;
+  return true;
 };
 
 export const isValidPhone = (phone) => {

@@ -1,5 +1,5 @@
 .section {
-  background: #070d07;
+  background: var(--c-bg-deep, #070d07);
   padding: 120px 0;
   border-top: var(--border-section);
 }
@@ -23,7 +23,7 @@
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.2em;
-  color: #4ade80;
+  color: var(--c-green, #4ade80);
   text-transform: uppercase;
   margin: 0 0 12px 0;
   display: flex;
@@ -35,7 +35,7 @@
   content: '';
   width: 32px;
   height: 1px;
-  background: rgba(74, 222, 128, 0.5);
+  background: rgba(var(--c-accent-rgb, 74, 222, 128), 0.5);
   flex-shrink: 0;
 }
 
@@ -44,13 +44,13 @@
   font-size: 40px;
   font-weight: 700;
   letter-spacing: -0.04em;
-  color: #f0f4f0;
+  color: var(--c-text, #f0f4f0);
   margin: 0 0 8px 0;
 }
 
 .subtitle {
   font-size: 15px;
-  color: #7a9e7a;
+  color: var(--c-text-muted, #7a9e7a);
   letter-spacing: -0.01em;
   margin: 0;
   line-height: 1.6;
@@ -60,21 +60,21 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #4ade80;
+  color: var(--c-green, #4ade80);
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
   letter-spacing: 0.02em;
   padding: 10px 20px;
-  border: 1px solid rgba(74, 222, 128, 0.2);
+  border: 1px solid rgba(var(--c-line-rgb, 74, 222, 128), 0.2);
   border-radius: 50px;
   white-space: nowrap;
   transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
 }
 
 .viewAll:hover {
-  background: rgba(74, 222, 128, 0.07);
-  border-color: rgba(74, 222, 128, 0.4);
+  background: rgba(var(--c-accent-rgb, 74, 222, 128), 0.07);
+  border-color: rgba(var(--c-accent-rgb, 74, 222, 128), 0.4);
   transform: translateX(3px);
 }
 
@@ -93,12 +93,17 @@
   cursor: pointer;
   text-decoration: none;
   color: inherit;
-  transition: transform 0.4s var(--ease-expo), box-shadow 0.4s ease;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  will-change: transform, box-shadow;
 }
 
-.card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 32px 64px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(74, 222, 128, 0.15);
+.cardImgMask {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: inset(0 100% 0 0);
+  will-change: clip-path;
 }
 
 .cardImg {
@@ -107,12 +112,7 @@
   object-fit: cover;
   display: block;
   filter: brightness(0.85) saturate(0.9);
-  transition: transform 0.6s var(--ease-expo);
-}
-
-.card:hover .cardImg {
-  transform: scale(1.08);
-  filter: brightness(0.9) saturate(1);
+  will-change: transform, filter;
 }
 
 .cardOverlay {
@@ -149,7 +149,7 @@
   transition: background 0.25s ease, border-color 0.25s ease;
 }
 
-.card:hover .cardIcon {
+.cardHover .cardIcon {
   background: rgba(74, 222, 128, 0.18);
   border-color: rgba(74, 222, 128, 0.5);
 }

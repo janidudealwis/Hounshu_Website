@@ -1,0 +1,8 @@
+dist
+build
+node_modules
+.vite
+*.min.js
+*.min.css
+products.txt
+Honshu_Enterprises_Product_Catalogue.txt

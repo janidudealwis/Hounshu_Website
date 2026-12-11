@@ -17,6 +17,8 @@ function Contact() {
     email: "",
     serviceInterest: "Industrial Construction",
     message: "",
+    // Honeypot — must remain empty. Bots auto-fill it; humans never see it.
+    website: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
@@ -34,6 +36,21 @@ function Contact() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    // Honeypot trip — silently drop bot submissions.
+    if (formData.website) {
+      setFormData({
+        firstName: "",
+        lastName: "",
+        email: "",
+        serviceInterest: "Industrial Construction",
+        message: "",
+        website: "",
+      });
+      setSuccessMessage("Message sent! Our team will get back to you soon.");
+      setShowSuccessModal(true);
+      return;
+    }
 
     if (!isValidLength(formData.firstName, 2, 50)) {
       alert("First name must be between 2 and 50 characters");
@@ -85,6 +102,7 @@ function Contact() {
         email: "",
         serviceInterest: "Industrial Construction",
         message: "",
+        website: "",
       });
 
       setSuccessMessage("Message sent! Our team will get back to you soon.");
@@ -266,6 +284,28 @@ function Contact() {
               {/* Right Side - Contact Form */}
               <ScrollReveal direction="right" delay={0.6}>
                 <form onSubmit={handleSubmit} className={styles.contactForm}>
+                  {/* Honeypot — hidden from real users via inline styles + aria-hidden. */}
+                  <div
+                    aria-hidden="true"
+                    style={{
+                      position: "absolute",
+                      left: "-9999px",
+                      width: "1px",
+                      height: "1px",
+                      overflow: "hidden",
+                    }}
+                  >
+                    <label htmlFor="hp-website">Leave this field empty</label>
+                    <input
+                      type="text"
+                      id="hp-website"
+                      name="website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={formData.website}
+                      onChange={handleInputChange}
+                    />
+                  </div>
                   <ScrollReveal direction="up" delay={0.8}>
                     <div className={styles.formHeader}>
                       <h2>Send us a Message</h2>
